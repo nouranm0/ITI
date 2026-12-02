@@ -1,0 +1,2 @@
+1- create selection sort OR bubble sort using linkedlist
+2- create binary search using linkedlist
