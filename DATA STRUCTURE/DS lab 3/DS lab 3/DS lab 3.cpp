@@ -170,55 +170,7 @@ public:
 			index++;
 		}
 	}
-	////////////////////////////////////////////
-	void InsertBefore(int Data, int beforeData) {
-		Node* Before_node = GetNodeByData(beforeData);
-		if (Data == beforeData) return;
-		if (Before_node != NULL) {
-			Node* New_node = new Node(Data);
-
-			if (Before_node->previous != NULL) {
-				Node* A = Before_node->previous;
-				Node* B = Before_node;
-
-				A->next = New_node;
-				B->previous = New_node;
-
-				New_node->next = B;
-				New_node->previous = A;
-			}
-			else {
-				New_node->previous = NULL;
-				New_node->next = Before_node;
-				Before_node->previous = New_node;
-				head = New_node;
-			}
-		}
-		else {
-			return;
-		}
-	}
-	void swap(Node* i,Node* minIndex) {
-		//remove 
-		int data = minIndex->data;
-		Delete(minIndex->data);
-		//add
-		InsertBefore(data, i->data);
-	}
-	void selection_sort() {
-		for (Node* i = head;i != NULL;i = i->next) {
-			Node *minIndex = i;
-			for (Node* j = i->next;j !=NULL;j =j->next) {
-				if (minIndex->data > j->data) {
-					minIndex = j;
-				}
-			}
-			if (minIndex != i) {
-				swap(i, minIndex);
-			}
-			
-		}
-	}
+	//////////////////////////////////////////////
 	int size() {
 		Node* current = head;
 		int count = 0;
@@ -247,7 +199,7 @@ public:
 		int minn = 0;
 		int maxx = size() - 1;
 		while (minn <= maxx) {
-			int mid = (minn+maxx)/2;
+			int mid = (minn + maxx) / 2;
 			if (GetDataByIndex(mid) == Data) return 1;
 			if (GetDataByIndex(mid) < Data) {
 				minn = mid + 1;
@@ -258,17 +210,78 @@ public:
 		}
 		return -1;
 	}
+
+
+	////////////////////////////////////////////
+	Node* InsertBefore(int Data, int beforeData) {
+		Node* Before_node = GetNodeByData(beforeData);
+		if (Data == beforeData) return NULL;
+		if (Before_node != NULL) {
+			Node* New_node = new Node(Data);
+
+			if (Before_node->previous != NULL) {
+				Node* A = Before_node->previous;
+				Node* B = Before_node;
+
+				A->next = New_node;
+				B->previous = New_node;
+
+				New_node->next = B;
+				New_node->previous = A;
+			}
+			else {
+				New_node->previous = NULL;
+				New_node->next = Before_node;
+				Before_node->previous = New_node;
+				head = New_node;
+			}
+			return New_node;
+		}
+		else {
+			return NULL;
+		}
+	}
+	
+	void swap(Node*& index, Node* minIndex) {
+		if (index == minIndex) return;
+		
+		int minData = minIndex->data;
+		int currentData = index->data;
+
+		Node* nextNode = index->next;
+
+		Delete(minIndex->data);
+		
+		index = InsertBefore(minData, currentData); 
+	}
+
+	void selection_sort() {
+		for (Node* index = head;index != NULL;index = index->next) {
+			Node* minIndex = index;
+			for (Node* j = index->next;j != NULL;j = j->next) {
+				//cout << j->data << endl;
+				if (minIndex->data > j->data) {
+					minIndex = j;
+				}
+			}
+			if (minIndex != index) {
+				swap(index, minIndex);
+			}
+		}
+	}
 };
 int main() {
 	Linkedlist* lst = new Linkedlist();
+	
 	lst->Add(7);
 	lst->Add(2);
+	lst->Add(1);
 	lst->Add(5);
 	lst->Add(3);
-	//lst->Add(1);
 	lst->DisplayAll();
 	cout << "-----------------------\n";
 	lst->selection_sort();
+	cout << "-----------------------\n";
 	lst->DisplayAll();
-
+	cout <<( lst->binarySearch(1)==1?"true":"false" )<< endl;
 }
