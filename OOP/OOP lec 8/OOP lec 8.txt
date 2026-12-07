@@ -1,0 +1,10 @@
+Question: Fraction Class
+
+Create a C++ class called Fraction that represents a fraction using two private data members: numerator and denominator.
+
+The class should include:
+- Default constructor, parameterized constructor (2 arguments), and constructor (1 argument).
+- Setters and getters.
+- Display() to print the fraction.
+- Add() to add two fractions and return a Fraction object.
+- Subtract() to subtract two fractions and return a Fraction object.
