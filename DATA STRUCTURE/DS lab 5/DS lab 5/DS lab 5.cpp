@@ -27,8 +27,7 @@ int main()
     graph.AddEdge('6', '7', 5);
 
     //graph.RunDijkstra('2', '3');
-
-    graph.Display();
-
+    //graph.Display();
+    graph.BFS();
     return 0;
 }
