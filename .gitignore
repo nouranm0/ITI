@@ -5,7 +5,7 @@
 !*/
 
 # Allow C++ source files only
-!*.cpp
+!*.cpp !*.h  !.sql
 
 # Ignore Visual Studio folders explicitly
 .vs/
