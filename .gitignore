@@ -1,12 +1,14 @@
-﻿# Ignore everything
+# Ignore everything
 *
 
 # Allow folders
 !*/
 
-# Allow C++ source files only
-!*.cpp !*.h  !.sql
+# Allow C++ and SQL files
+!*.cpp
+!*.h
+!*.sql
 
-# Ignore Visual Studio folders explicitly
+# Ignore Visual Studio folders
 .vs/
 **/.vs/
